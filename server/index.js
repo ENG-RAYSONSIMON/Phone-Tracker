@@ -10,7 +10,7 @@ const server = http.createServer(app);
 
 // CORS for REST API
 app.use(cors({
-  origin: '*', 
+  origin: '*',
 }));
 
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -27,13 +27,15 @@ const io = new Server(server, {
 //connect to database
 const database = require("./config/db");
 
-//authentication controller routes
+// controllers-routes
 const authRoutes = require("./routes/authRoutes");
 const deviceRoutes = require("./routes/deviceRoutes");
+const intruderPhotoRoutes = require("./routes/intruderPhotoRoutes");
 
 //API ENDPOINTS
 app.use("/auth", authRoutes);
 app.use("/dev", deviceRoutes);
+app.use("/photo", intruderPhotoRoutes);
 
 //*******************************websocket communication**********************************
 io.on("connection", (socket) => {

@@ -9,11 +9,12 @@ import LandingScreen from "../screens/auth/LandingScreen";
 import AuthForm from "../screens/auth/AuthForm";
 import DrawerNavigator from "./DrawerNavigator";
 import MapScreen from "../screens/main/MapScreen";
+import LockScreen from "../screens/main/LockScreen"; 
 
 const Stack = createNativeStackNavigator();
 
 const StackNavigator = () => {
-  const navigationRef = useNavigationContainerRef(); // Better navigation control
+  const navigationRef = useNavigationContainerRef(); 
 
   return (
     <NavigationContainer ref={navigationRef}>
@@ -26,6 +27,12 @@ const StackNavigator = () => {
 
         {/* Map Page */}
         <Stack.Screen name="MapScreen" component={MapScreen} />
+        {/* Lock Screen */}
+        <Stack.Screen
+          name="LockScreen"
+          component={LockScreen}
+          options={{ headerShown: false}}
+        />
 
         {/* Authentication Form */}
         <Stack.Screen

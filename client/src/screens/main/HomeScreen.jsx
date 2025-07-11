@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { Card, Button } from "react-native-paper";
 import { FontAwesome } from "@expo/vector-icons";
 
@@ -42,7 +42,9 @@ const HomeScreen = ({ navigation }) => {
       </Card>
 
       <View style={styles.footer}>
-        <FontAwesome name="shield" size={35} color="#6200ee" />
+        <TouchableOpacity onPress={() => navigation.navigate("LockScreen")}>
+          <FontAwesome name="shield" size={35} color="#6200ee" />
+        </TouchableOpacity>
         <Text style={styles.footerText}>Stay Secure, Stay Connected</Text>
       </View>
     </View>
@@ -85,32 +87,32 @@ const styles = StyleSheet.create({
   },
   cardActions: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 8,
     paddingBottom: 12,
+    gap: 10,
   },
   primaryButton: {
+    flex: 1,
     borderRadius: 8,
     backgroundColor: "#007bff",
-    minWidth: 140,
     marginHorizontal: 4,
     marginTop: 8,
   },
   primaryButtonContent: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 8,
   },
   outlinedButton: {
+    flex: 1,
     borderRadius: 8,
+    borderWidth: 1,
     borderColor: "#007bff",
-    minWidth: 140,
     marginHorizontal: 4,
     marginTop: 8,
   },
   outlinedButtonContent: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 8,
   },
   footer: {
     marginTop: 40,
