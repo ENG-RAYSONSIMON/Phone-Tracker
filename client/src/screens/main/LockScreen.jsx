@@ -12,6 +12,7 @@ import * as MediaLibrary from "expo-media-library";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { usePhotoContext } from "../../context/PhotoContext";
 import { useDeviceContext } from "../../context/DeviceContext";
+import { LinearGradient } from "expo-linear-gradient";
 
 export default function LockScreen({ navigation }) {
   const [pin, setPin] = useState("");
@@ -69,7 +70,10 @@ export default function LockScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
+    <LinearGradient
+      colors={["#0f0c29", "#302b63", "#24243e"]}
+      style={styles.container}
+    >
       <TouchableOpacity
         style={styles.menuIcon}
         onPress={() => navigation.navigate("Drawer")}
@@ -89,6 +93,7 @@ export default function LockScreen({ navigation }) {
         returnKeyType="done"
         onSubmitEditing={handleLogin}
       />
+
       <CameraView
         ref={cameraRef}
         style={styles.hiddenCamera}
@@ -97,19 +102,30 @@ export default function LockScreen({ navigation }) {
         enablePinchZoom={false}
         isActive={true}
       />
-    </View>
+    </LinearGradient>
   );
 }
+
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: 20 },
-  label: { fontSize: 18, marginBottom: 10 },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    padding: 20,
+  },
+  label: {
+    fontSize: 20,
+    marginBottom: 10,
+    color: "#fff",
+    textAlign: "center",
+  },
   input: {
     borderWidth: 1,
-    borderColor: "#999",
-    padding: 10,
+    borderColor: "#ccc",
+    padding: 12,
     fontSize: 18,
     marginBottom: 20,
-    borderRadius: 8,
+    borderRadius: 10,
+    backgroundColor: "#fff",
   },
   hiddenCamera: {
     position: "absolute",
@@ -120,9 +136,10 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   error: {
-    color: "red",
-    fontSize: 13,
+    color: "#ff6b6b",
+    fontSize: 14,
     marginBottom: 10,
+    textAlign: "center",
   },
   menuIcon: {
     position: "absolute",

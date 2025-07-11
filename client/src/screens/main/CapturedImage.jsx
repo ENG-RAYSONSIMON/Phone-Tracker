@@ -25,7 +25,7 @@ const CapturedImage = () => {
   }, [deviceId]);
 
   const handleDelete = (photoId) => {
-    Alert.alert("Delete Photo", "Are you sure?", [
+    Alert.alert("Delete Photo", "Confirm deleting photo...", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
@@ -42,12 +42,19 @@ const CapturedImage = () => {
   const renderItem = ({ item }) => (
     <View style={styles.card}>
       <Image source={{ uri: item.imageUrl }} style={styles.image} />
-      <TouchableOpacity
-        style={styles.trashButton}
-        onPress={() => handleDelete(item._id)}
-      >
-        <Ionicons name="trash" size={20} color="red" />
-      </TouchableOpacity>
+
+      <View style={styles.infoRow}>
+        <Text style={styles.timestamp}>
+          {new Date(item.capturedAt).toLocaleString()}
+        </Text>
+
+        <TouchableOpacity
+          style={styles.trashButton}
+          onPress={() => handleDelete(item._id)}
+        >
+          <Ionicons name="trash" size={20} color="red" />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 
@@ -116,9 +123,9 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: "#fff",
-    borderRadius: 12,
-    marginBottom: 16,
-    elevation: 3,
+    borderRadius: 16,
+    marginBottom: 20,
+    elevation: 4,
     shadowColor: "#000",
     shadowOpacity: 0.1,
     shadowRadius: 6,
@@ -127,11 +134,24 @@ const styles = StyleSheet.create({
   },
   image: {
     width: "100%",
-    height: 220,
-    resizeMode: "cover",
+    aspectRatio: 3 / 4, // Maintain natural image shape
+    resizeMode: "contain", // Show full image without cropping
+    backgroundColor: "#000", // Gives contrast for transparent edges
+  },
+  infoRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: "#f1f1f1",
+  },
+  timestamp: {
+    fontSize: 13,
+    color: "#555",
   },
   trashButton: {
-    alignSelf: "flex-end",
-    padding: 10,
+    padding: 6,
   },
 });
+

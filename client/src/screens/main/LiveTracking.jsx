@@ -16,17 +16,14 @@ export default function LiveTracking({navigation}) {
       <Text style={styles.deviceName}>{item.name}</Text>
     </TouchableOpacity>
   );
-  
+   
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Your Devices</Text>
+      <Text style={styles.title}>Locate Your Device</Text>
       <Text style={styles.description}>
-        Below is a list of your registered tracking devices. Each device
-        represents an item or person you're monitoring.{"\n\n"}
         To see where a device is located in real time, simply tap on its name —
         you'll be taken to a map view showing its live position.
       </Text>
-
       <FlatList
         data={devices}
         keyExtractor={(item) => item._id}
@@ -37,8 +34,6 @@ export default function LiveTracking({navigation}) {
     </View>
   );
 }
-
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -47,7 +42,7 @@ const styles = StyleSheet.create({
     paddingTop: 20,
   },
   title: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "bold",
     color: "#1e1e1e",
     marginBottom: 16,

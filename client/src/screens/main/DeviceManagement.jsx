@@ -77,9 +77,8 @@ const DeviceManagement = () => {
   return (
     <View style={{ flex: 1, padding: 16 }}>
       <Text style={styles.header}>Register New Device</Text>
-      <Text style={styles.subHeader}>
-        Recommended to use one user account to register one device .i.e the one
-        with the same registered image in the app.
+      <Text style={{ marginBottom: 10 }}>
+        Recommended to use one user account to register one device.
       </Text>
       <TextInput
         label="Device ID"
