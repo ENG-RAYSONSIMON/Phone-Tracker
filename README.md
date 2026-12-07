@@ -1,136 +1,103 @@
-📱 Phone Tracker App (Lost Phone Security + Intruder Capture)
-A React Native Expo SDK 52+ app with an Express + Socket.IO backend hosted on Render. The app allows users to register devices, track lost phones in real-time, and even capture intruder photos on wrong PIN attempts — all securely uploaded to Cloudinary.
+# Phone Tracker
 
-🚀 Features
-📍 Real-time phone location tracking via Socket.IO
+**Find a lost phone on a live map, and see who tried to unlock it.** A React Native app with a real-time Node.js backend that photographs wrong-PIN attempts.
 
-📷 Front camera intruder photo capture on wrong PIN attempt
+<!-- DEMO GIF: record the live map and the intruder photo gallery, save it as docs/demo.gif, then replace this line with:
+![Phone Tracker demo](docs/demo.gif)
+-->
 
-☁️ Cloud image upload via Cloudinary
+## How it works
 
-🔒 Fake lock screen UI to simulate phone PIN entry
+1. Create an account and register your phone in the app.
+2. The phone sends its location in the background over a WebSocket connection.
+3. If it goes missing, log in on another device, pick the phone from your list and watch it move on a live map.
+4. A fake lock screen inside the app asks for a PIN. On a wrong PIN, the front camera takes a photo, which is uploaded to the cloud and appears in the **Captured images** gallery, where you can refresh or delete photos.
 
-📂 Intruder image gallery with delete and refresh options
+The lock screen is an in-app screen that simulates a PIN prompt. It does not replace the phone's real lock screen.
 
-✅ Secure device registration and management
+## Key features
 
-🔐 JWT-auth protected endpoints
+- **Live location tracking:** Socket.IO updates, with background location through Expo Task Manager.
+- **Intruder photo capture:** hidden front-camera capture on a wrong PIN, stored on Cloudinary.
+- **Device management:** register, list and remove your devices.
+- **Secure sign-in:** passwords hashed with `bcryptjs`, JWT-protected endpoints, tokens kept in the phone's secure storage.
+- **Photo gallery:** view captured images as cards, refresh them and delete them from both the database and Cloudinary.
 
-🌐 Hosted backend via Render
+## Tech stack
 
-🧰 Tech Stack
-Layer	Technology
-Frontend	React Native (Expo SDK 52+)
-Backend	Node.js + Express
-Realtime	Socket.IO
-Database	MongoDB
-Media	Cloudinary
-Storage	Zustand, SecureStore
-Hosting	Render
+| Layer | Tools |
+| --- | --- |
+| Mobile app | React Native, Expo SDK 52, React Navigation, React Native Paper, `react-native-maps`, `expo-location`, `expo-camera` |
+| Backend | Node.js, Express, Socket.IO |
+| Database and media | MongoDB (Mongoose), Cloudinary, `multer` |
+| Auth | JWT, `bcryptjs`, Expo SecureStore |
+| Hosting | API on Render, Android builds with EAS |
 
-🧭 App Flow
-User Registration/Login via email/password.
+## Project layout
 
-Device Registration: Once logged in, users register their phone using deviceId and device name.
+```text
+client/   Expo React Native app (screens, context, services, background task)
+server/   Express + Socket.IO API (routes, controllers, models)
+```
 
-Tracking Lost Phone:
+## Run it locally
 
-On a different device, the user logs in.
+**1. Backend**
 
-Sees a list of their devices.
-
-Taps a device to track it on a live map.
-
-Fake Lock Screen Feature:
-
-A hidden route shows a fake login screen.
-
-If the wrong PIN is entered, the app captures a photo using the front camera.
-
-The photo is uploaded to the backend and stored in Cloudinary.
-
-Captured Images Page:
-
-Displays all photos for that device in card format.
-
-Includes a refresh icon to reload latest images.
-
-Trash icon allows users to delete specific intruder photos.
-
-📦 Backend API (Express)
-Endpoint	Method	Description
-/photo/	POST	Upload image + deviceId (JWT protected)
-/photo/:deviceId	GET	Get intruder photos for device
-/photo/:id	DELETE	Delete image from DB & Cloudinary
-
-Backend uses:
-
-multer for in-memory file uploads
-
-cloudinary for image storage
-
-JWT authentication middleware
-
-📱 Frontend (React Native)
-Uses CameraView from expo-camera for hidden camera capture
-
-PhotoContext to manage intruder image uploads, retrieval, and deletion
-
-DeviceContext to manage user’s registered devices
-
-Clean UI using react-native-paper + Ionicons & FontAwesome
-
-🗃 Folder Structure (client)
-bash
-Copy
-Edit
-/screens
-  └── HomeScreen.jsx
-  └── FakeLoginScreen.jsx
-  └── CapturedImage.jsx
-
-/context
-  └── DeviceContext.js
-  └── PhotoContext.js
-
-/services
-  └── intruderService.js
-  └── dev-services.js
-
-/api
-  └── index.js
-✅ Setup Instructions
-Backend:
-bash
-Copy
-Edit
-cd backend
+```bash
+cd server
 npm install
-# Add .env with MONGO_URI, JWT_SECRET, CLOUDINARY keys
+```
+
+Create `server/.env`:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET_KEY=a_long_random_secret
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+```bash
 npm start
-Frontend:
-bash
-Copy
-Edit
-cd mobile-app
+```
+
+**2. Mobile app** (an Android phone or emulator; Expo Go is not supported because the app uses background location and a custom dev client)
+
+```bash
+cd client
 npm install
+```
+
+In `client/app.config.js`, set `API_BASE_URL` to your backend (for example `http://YOUR_COMPUTER_IP:5000`) and add your own Google Maps API key for Android. Then build and run:
+
+```bash
 npx expo prebuild
-npx expo run:android # (APK build for testing)
-🌐 Hosted API
-All image uploads and fetches work with a hosted Express API on Render.
+npx expo run:android
+```
 
-🔐 Notes
-Only one device per account is recommended (for simplicity)
+## API at a glance
 
-All endpoints are secured with JWT
+| Method | Endpoint | Auth | Purpose |
+| --- | --- | --- | --- |
+| POST | `/auth/register`, `/auth/login` | No | Create an account, get a token |
+| POST | `/dev/reg` | Yes | Register a device |
+| GET | `/dev/all/:ownerId` | Yes | List a user's devices |
+| DELETE | `/dev/del/:id` | Yes | Remove a device |
+| POST | `/photo/` | Yes | Upload an intruder photo (multipart) |
+| GET | `/photo/:deviceId` | Yes | List a device's intruder photos |
+| DELETE | `/photo/:id` | Yes | Delete a photo from the database and Cloudinary |
 
-App is tested on physical device APK, not Expo Go
+**Real-time events (Socket.IO):** a tracked phone emits `location_update` with its device ID and coordinates, and the map listens for `location_broadcast`.
 
-📸 Screens Preview (Optional)
-You can add screenshots or GIFs here for:
+## Roadmap
 
-Home screen
-
-Intruder capture screen
-
-Image gallery screen
+- [ ] Tighten authorization on the device, photo and live-location endpoints, so each user only reaches their own data
+- [ ] Authenticated Socket.IO connections with one room per device owner
+- [ ] Push notification to the owner when a wrong PIN is entered
+- [ ] Location history and a route trail on the map
+- [ ] Remote actions: ring the phone, send a message to the screen
+- [ ] Automated tests and a CI pipeline
+- [ ] iOS build
